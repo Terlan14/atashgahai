@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  vllm:
+    # A100 80GB üçün rəsmi FP8 quantized versiya istifadə olunur —
+    # keyfiyyət itkisi minimaldır, community AWQ-dan fərqli olaraq
+    # birbaşa Qwen komandası tərəfindən buraxılıb.
+    image: vllm/vllm-openai:latest
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ./models:/models
+    command: >
+      --model Qwen/Qwen3.5-27B-FP8
+      --quantization fp8
+      --gpu-memory-utilization 0.9
+      --max-model-len 131072
+      --reasoning-parser qwen3
+    ports:
+      - "8000:8000"
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    volumes:
+      - ./qdrant_data:/qdrant/storage
+    ports:
+      - "6333:6333"
+
+  backend:
+    build: ./backend
+    depends_on:
+      - vllm
+      - qdrant
+    environment:
+      - VLLM_URL=http://vllm:8000
+      - QDRANT_URL=http://qdrant:6333
+      - LLM_MODEL_NAME=Qwen/Qwen3.5-27B-FP8
+      - EMBEDDING_MODEL_NAME=BAAI/bge-m3
+      - COLLECTION_NAME=documents
+      - CHUNK_SIZE=800
+      - CHUNK_OVERLAP=100
+      - TOP_K=3
+    ports:
+      - "8080:8080"
