@@ -134,3 +134,19 @@ Summarize:
 - Remaining work and the next documented step.
 
 **Never claim an Issue, deployment, test, or acceptance gate is complete without verifying its evidence.**
+
+
+## 10. Original project plans and streamlined work process
+
+Original, versioned planning materials from the user-supplied archive:
+- `docs/plans/master-plan.md` (Master Project Plan, v1.0)
+- `docs/plans/team-plan.md` (two-person Team Plan, **v2.0**)
+- `docs/plans/sprint-plan.md` (file-by-file Sprint Plan, v1.0)
+- `docs/plans/learning-guide.md` (optional learning reference, v1.0)
+
+Follow the short procedure in `docs/simple-development-workflow.md`:
+**ChatGPT defines the concrete technical task → developer approves → Claude Code implements and tests → Pull Request → peer review and merge.**
+
+For each Issue, use the ChatGPT-provided task instructions pasted in the session or saved in that GitHub Issue's comments. Do not require a separate design document, implementation-brief template or extra process gate for routine work. If instructions are unavailable, ask for them rather than independently inventing a binding architecture decision. Claude may propose alternatives or flag conflicts, but must seek developer approval before deviating from the agreed technical approach.
+
+Keep one authoritative daily status in GitHub Projects, not parallel Word trackers. Original source plans contain historical estimates: actual code, Issue/PR evidence and approved design decisions determine present status.
