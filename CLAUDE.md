@@ -134,3 +134,16 @@ Summarize:
 - Remaining work and the next documented step.
 
 **Never claim an Issue, deployment, test, or acceptance gate is complete without verifying its evidence.**
+
+
+## 10. Versioned plans and Variant B delivery workflow
+
+The canonical **historical planning references** in this repository are:
+- `docs/plans/master-plan.md` — product life cycle, phases and gates.
+- `docs/plans/team-plan.md` — two-person tactical tasks and dependencies.
+- `docs/workflow/variant-b.md` — agreed delivery process: ChatGPT design → developer-approved implementation brief → Claude Code implementation → human review.
+- `docs/workflow/implementation-brief-template.md` — brief format.
+
+For a task with a ChatGPT-produced design brief, read the **approved** brief from the Issue or `docs/implementation-briefs/<issue-id>.md` before implementing. A draft or an unlinked prior ChatGPT conversation is not an approval. If no accepted brief is available, use the project's start-issue workflow to propose a plan and explicitly request the design/approval; do not invent binding architecture decisions.
+
+These documents provide context; the verified current code, accepted ADRs, GitHub Issue and PR evidence take precedence over stale timelines. The user/developer makes final approval and merge decisions. The skills in PR #12 should be interpreted consistently with this workflow when they are merged.
