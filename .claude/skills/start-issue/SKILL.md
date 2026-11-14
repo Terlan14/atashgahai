@@ -1,18 +1,18 @@
 ---
 name: start-issue
-description: Prepare an implementation plan for an atashgah-ai GitHub Issue without editing code.
+description: Read an atashgah-ai GitHub Issue and ChatGPT's approved task instructions, then orient Claude Code to implementation.
 argument-hint: "[issue-number]"
 disable-model-invocation: true
 ---
 
-Start planning the repository task identified by **GitHub Issue $ARGUMENTS**.
+Prepare for **GitHub Issue $ARGUMENTS** in `Terlan14/atashgahai`.
 
-1. Confirm we are in `Terlan14/atashgahai`, and inspect `git status`, current branch, and default branch (`master`). Never discard local changes.
-2. Read the root `CLAUDE.md` and relevant current source files. Read Issue $ARGUMENTS with `gh issue view` if authenticated; otherwise request its full text from the developer.
-3. Identify the Issue's acceptance criteria, dependencies, owner, files likely to change, security implications, and missing information.
-4. Read the approved implementation brief for this Issue, when available, from `docs/implementation-briefs/<issue-id>.md` or a developer-approved GitHub Issue comment. The standing team workflow is documented in `docs/workflow/variant-b.md` (see PR #14 until merged); check relevant Master/Team Plans when present. If the brief is missing, draft-only or conflicts with accepted ADRs, explicitly mark the design as awaiting approval; do not invent missing decisions or silently change API/Qdrant contracts.
-5. Produce a concise **Azerbaijani** plan: existing behavior, missing work, file-by-file changes, tests, rollback considerations and definition of done.
-6. Explicitly state what has been observed vs. what is a proposed change.
-7. **Stop after presenting the plan.** Do not edit, commit, push, merge or deploy until the developer explicitly approves implementation.
+1. Read root `CLAUDE.md`, `docs/simple-development-workflow.md` (when merged), current Issue and relevant repository files. Verify branch and `git status` without resetting any work.
+2. Look for the developer-provided, **ChatGPT-authored technical instructions** for this Issue: pasted in the current session or saved in the Issue comments. The Issue's acceptance criteria and original `docs/plans/` sources are supporting context.
+3. If ChatGPT instructions are unavailable, **ask the developer for them**. Do not independently create binding architecture decisions or impose a new implementation-brief document.
+4. Compare the instructions with the actual code, existing tests, accepted decisions and scope. Identify any conflicts or missing prerequisites and explain briefly in Azerbaijani.
+5. Summarize the specific files, changes and tests implied by the instructions. Prefer a short confirmation rather than an unnecessary multi-page plan.
+6. **Wait for explicit developer approval** before editing, committing, pushing, or opening a PR. After approval, implement only the instructed scope on a task branch, test it and prepare a PR for human review. Never auto-merge.
+7. If tests cannot run, state why. No secrets, customer documents or unapproved external transfers.
 
-If `$ARGUMENTS` is missing or not a valid Issue number, request the number before proceeding.
+If `$ARGUMENTS` is missing, ask for the Issue number.
