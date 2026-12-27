@@ -86,3 +86,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for branches, Pull Requests, reviews and 
 - Qdrant/vLLM ports are currently published in Compose; no air-gap packaging yet.
 
 **Do not call this repository production-ready until the corresponding security, quality and deployment gates have passed.**
+
+
+## Code audit and first client (December 2026)
+
+- [Code-fix plan — original audit, proposed changes](docs/audits/code-fix-plan-2026-12-27.md)
+- [Verified source findings and smallest-first implementation sequence](docs/audits/review-2026-12-27.md)
+- [Java interview-question application as first client](docs/integrations/java-first-client.md)
+
+**Current status:** Audit findings are not implemented by these documentation changes. Start with the scoped F01 correctness fix under Issue #2, then establish CPU-only tests/CI under Issue #8. The Java application remains a separate consumer; structured generation/RAG and dataset collection are future approved work, not substitutes for baseline security. Current runtime behavior must be confirmed with tests. For daily execution, the GitHub Issue is the work tracker; ChatGPT supplies the concrete technical instructions and Claude Code implements them in a feature branch after developer approval.
