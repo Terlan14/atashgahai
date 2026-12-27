@@ -134,3 +134,15 @@ Summarize:
 - Remaining work and the next documented step.
 
 **Never claim an Issue, deployment, test, or acceptance gate is complete without verifying its evidence.**
+
+
+## 11. December 2026 code audit and Java first-client direction
+
+Read these documents when working on related GitHub Issues:
+- `docs/audits/code-fix-plan-2026-12-27.md`: original **proposed** audit, finding IDs F01–F14 and test cases.
+- `docs/audits/review-2026-12-27.md`: verification against the reviewed `master` files and practical fix ordering.
+- `docs/integrations/java-first-client.md`: Java application as first consumer of reusable Atashgah AI; generation, RAG and future eligible training-data boundaries.
+
+These documents are **not blanket authorization** to implement every finding, alter infrastructure, or change deployed data. For each scoped Issue, **follow the concrete technical instructions supplied by ChatGPT and approved by the developer**; verify them against current code/ADRs. Claude Code does the implementation and tests on a separate task branch, opens a reviewed PR and does not merge automatically. If instructions are missing or conflict, ask for clarification rather than independently redesigning the platform. Keep task handling lightweight: existing GitHub Issues and PRs are sufficient, no mandatory extra brief document.
+
+Claude Code may be launched from `master`, but should not commit task changes directly there; check `git status` first and create a scoped branch without discarding uncommitted work. Runtime/API, GPU and integration tests must be explicitly reported as run or unrun. The audit is only static evidence, not a claim that fixes are complete.
