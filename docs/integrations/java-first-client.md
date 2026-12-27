@@ -12,7 +12,7 @@ A separate Java interview-question learning application is planned as Atashgah A
 
 ## Boundary and responsibility
 
-\`\`\`text
+```text
 Java question app
   selects level/topic/count; starts/stops jobs
   maintains curriculum and question schema
@@ -28,14 +28,14 @@ Atashgah AI (FastAPI)
           |
           +--> Qdrant + BGE-M3 (source index)
           +--> vLLM local model (generation)
-\`\`\`
+```
 
 The question app's existing Claude/Codex development/publishing pipeline is **not** rewritten into Atashgah AI. Agent-assisted code generation and deterministic job control are different responsibilities. The local model should become the **question-generation provider** only after baseline reliability and security are demonstrated.
 
 ## Initial delivery phases (no premature tuning)
 
-1. **Baseline:** close the immediate correctness/test blockers (F01, F02, F03, F04, F05, F06, F08); preserve existing \`/ask\` compatibility.
-2. **First generation:** inspect the actual Java app repository, \`SPECIFICATION.md\`, \`curriculum.json\`, level rubric, output schema and validation/publish pipeline. Decide on a generic generation request/response boundary (profile, task/template IDs, output format, limits, errors) under an agreed Issue/ADR. Do **not** add \`JavaQuestionDTO\` or custom Spring semantics to the core API.
+1. **Baseline:** close the immediate correctness/test blockers (F01, F02, F03, F04, F05, F06, F08); preserve existing `/ask` compatibility.
+2. **First generation:** inspect the actual Java app repository, `SPECIFICATION.md`, `curriculum.json`, level rubric, output schema and validation/publish pipeline. Decide on a generic generation request/response boundary (profile, task/template IDs, output format, limits, errors) under an agreed Issue/ADR. Do **not** add `JavaQuestionDTO` or custom Spring semantics to the core API.
 3. **Basic RAG:** build a **licensed, approved** Java/Spring knowledge corpus, stable source/chunk metadata, retrieval filters and citation verification; test generated questions for support and correctness. Preserve query and corpus versions.
 4. **Review and dataset:** save generation attempts, original output, deterministic validation outcome, human/Codex review notes, corrected output, prompt/model/corpus revisions and source provenance in approved storage. Training eligibility is **false by default**. Separate curated dataset from runtime logs.
 5. **Experiment:** benchmark baseline model, model+RAG and optional trained adapter against the **same held-out** set, checking accuracy, coding validity, source grounding and latency. Fine-tuning is conditional, **not** a pilot gate.
